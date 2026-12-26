@@ -32,8 +32,44 @@ potted plant - mikeW (@mikewee)
   https://sketchfab.com/3d-models/potted-plant-3681d714c3774fa0b0c4ed354b0ec642
 Red Japanese Vending Machine - Watanuki_San (@tokyo45otaku)
   https://sketchfab.com/3d-models/red-japanese-vending-machine-a8a6874f62da478f8572554959d3c62e
+Books - Tomations (@Tomations)
+  https://sketchfab.com/3d-models/books-9f203d88994d4ce4a0a32e4fd66a0115
+Book Stack - Paubr (@paubr)
+  https://sketchfab.com/3d-models/book-stack-90944ea5739248f6b707d6c2b0955c3b
+Low Poly Trees Free - Nicholas-3D (@Nicholas01)
+  https://sketchfab.com/3d-models/low-poly-trees-free-6a2952e0ebdd41fa93cefda6ae0a4102
+Real Bush - Marbles studio (@marblesstudio)
+  https://sketchfab.com/3d-models/real-bush-62618c3260b142cfb7ef499d75a8d21a
+Camping Chairs - Arrangemonk (@Arrangemonk9000)
+  https://sketchfab.com/3d-models/camping-chairs-e1d301b51de547d8b9ca8eba62d38a21
+Barbecue - Sketchfab Weekly - 07 May 23 - BrushDip (@BrushDip)
+  https://sketchfab.com/3d-models/barbecue-sketchfab-weekly-07-may-23-c04a6cbc6dfd4126bf3ba6c41244aa0a
+Picnic Table - Plat (@plat251)
+  https://sketchfab.com/3d-models/picnic-table-8085f3b2f4e940059059364745046e9b
+French Picnic - A308 Digital (@A308)
+  https://sketchfab.com/3d-models/french-picnic-ee43946c057545b9bb68bc3ec0c78380
+1998 Hyundai Aero Space Coach Bus - ImperialBlue3D (@ImperialBlue3D)
+  https://sketchfab.com/3d-models/1998-hyundai-aero-space-coach-bus-b51273fe6c19486eb71e95bc9c5c7032
+Commercial Fridge - Sean Thomas (@foon.)
+  https://sketchfab.com/3d-models/commercial-fridge-2174e1e4f1f24f1a95aa110ee060f473
+Snack Aisle Shelf 3D Model - qanitaarif0207 (@qanitaarif0207)
+  https://sketchfab.com/3d-models/snack-aisle-shelf-3d-model-bb33ff49ced440778ebc2a567fab1fc7
+Cash Register - nathanielmoore (@nathanielmoore)
+  https://sketchfab.com/3d-models/cash-register-119e19154a6e40429c47449b7b1e2717
+School Cafeteria Table - Avot (@avot)
+  https://sketchfab.com/3d-models/school-cafeteria-table-e0a0be3011da4e19963467d20daeaf61
+Instant Noodle Cup - Molfgang (@pixeledbun)
+  https://sketchfab.com/3d-models/instant-noodle-cup-4d006f95fed348c38081f627f2f0aeed
+Package Low - Bowen154 (@Bowen154)
+  https://sketchfab.com/3d-models/package-low-fb44add4533149ab9dc559ec34d1b96c
+Coolers - Caboose3d (@caboose3d)
+  https://sketchfab.com/3d-models/coolers-bcda7ff91d73417f9ec43aa6849f7a64
+Gelato cabinet - Free 3D Model - Horrd (@horrd)
+  https://sketchfab.com/3d-models/gelato-cabinet-free-3d-model-c86371b2fd86431d9280b9aac3ec4bcb
+FREE Japanese Bento Box - 3D Food Model - Halabalo067 (@Halabalo067)
+  https://sketchfab.com/3d-models/free-japanese-bento-box-3d-food-model-519e3aeef157483bb9c4cc1652d6b70d
 
 인물: Microsoft Rocketbox (MIT)
 동작: Mixamo
-재질: Poly Haven (CC0)
+재질과 하늘: Poly Haven (CC0)
 글꼴: Pretendard (OFL)
