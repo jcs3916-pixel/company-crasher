@@ -45,6 +45,8 @@ body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-c
 <script>
 // 유니티는 터치한 순간 게임 루프를 한 번 더 돌리는데, 크롬의 JSPI와 부딪혀 오류가 난다. JSPI를 끄면 사파리와 같은 호환 방식으로 돈다.
 try { delete WebAssembly.promising; delete WebAssembly.Suspending; } catch (e) {}
+// 이 빌드는 폰으로 인식하면 시작하다 멈춘다. PC처럼 시작시키고, 첫 터치에서 터치 버튼으로 바꾼다.
+try { const v = navigator.appVersion.replace(/Mobile|Android|iP(ad|hone)/g, 'Touch'); Object.defineProperty(navigator, 'appVersion', { get: () => v }); } catch (e) {}
 </script>
 <script src="Build/Web.loader.js"></script>
 <script>
