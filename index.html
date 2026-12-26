@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Company Crasher</title>
+<meta name="description" content="막내 사원이 되어 업무를 보고 진상을 돌려보내는 3D 코미디 게임. PC와 폰 브라우저에서 바로 합니다.">
+<meta property="og:title" content="Company Crasher">
+<meta property="og:description" content="막내 사원이 되어 업무를 보고 진상을 돌려보내는 3D 코미디 게임">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#17181b;color:#fff;font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow:hidden}
+#game{position:fixed;inset:0;margin:auto 0;width:100%;height:min(100%,66.7vw);display:block;outline:none;background:#17181b}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;padding:20px;text-align:center;background:#17181b;transition:opacity .5s}
+#load.done{opacity:0;pointer-events:none}
+h1{margin:0;font-size:clamp(32px,7vw,64px);line-height:1.05;font-weight:900}
+p{margin:0;color:#c9ccd1;max-width:34em}
+#bar{width:min(420px,80vw);height:14px;border-radius:7px;background:#33363c;overflow:hidden}
+#fill{width:0;height:100%;background:#ffd133}
+#keys{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;max-width:640px;font-size:15px}
+kbd{font:700 14px/1 inherit;font-family:inherit;background:#e9e9e4;color:#1a1a1a;border-radius:5px;padding:4px 8px;margin-left:6px}
+#full{position:fixed;right:12px;top:50%;min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:8px;background:#2b2d32cc;color:#fff;font:600 15px inherit;font-family:inherit;cursor:pointer;display:none}
+.touch #full{right:auto;top:auto;left:max(4px,env(safe-area-inset-left));bottom:4px;padding:0 10px}.touch #full span{display:none}
+#full svg{vertical-align:-4px}#full:focus-visible{outline:3px solid #ffd133}
+#turn{position:fixed;inset:0;display:none;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:#17181b;font-size:20px;font-weight:700}
+@media (pointer:coarse) and (orientation:portrait){#turn{display:grid}}
+body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#credit{position:fixed;right:10px;bottom:8px;z-index:2;font-size:13px;color:#c9ccd1;text-align:right}
+#credit summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:flex-end}
+#credit div{position:absolute;right:0;bottom:44px;width:min(420px,88vw);max-height:60vh;overflow:auto;padding:14px 16px;text-align:left;background:#222429;border-radius:8px;touch-action:pan-y}
+#credit ul{margin:6px 0;padding-left:18px}#credit a{color:#ffd133}
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="0"></canvas>
+<div id="load">
+  <h1>COMPANY CRASHER</h1>
+  <p id="msg" role="status">출근 준비 중</p>
+  <div id="bar"><div id="fill"></div></div>
+  <div id="keys"><span>이동<kbd>WASD</kbd></span><span>업무·집기<kbd>E</kbd></span><span>부탁 들어주기<kbd>R</kbd></span><span>때리기<kbd>좌클릭</kbd></span><span>발차기<kbd>Q</kbd></span><span>던지기<kbd>우클릭</kbd></span><span>일어나기<kbd>Space</kbd></span><span>필살기<kbd>F</kbd></span><span>시점<kbd>V</kbd></span></div>
+</div>
+<div id="turn"><svg width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="#ffd133" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="10" y="30" width="76" height="44" rx="8"/><path d="M34 16h28M54 8l8 8-8 8"/></svg>휴대폰을 가로로 돌려 주세요</div>
+<details id="credit"><summary>만든 재료</summary><div>3D 비품 (Sketchfab, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, 크기와 그림 일부를 고침)<ul><li><a href="https://sketchfab.com/3d-models/birthday-cake-87f446798bb544c6b0dca2504b1f9d50" target="_blank" rel="noopener">Birthday Cake !</a>, Vie Dinh (@yenvydinh2295)</li><li><a href="https://sketchfab.com/3d-models/box-3c8b08023b61484aa583994da991274c" target="_blank" rel="noopener">Box</a>, Artem Goyko (@Artem.Goyko)</li><li><a href="https://sketchfab.com/3d-models/coffee-machine-fd28b66c1585437fa8e00c1f1aafe6dd" target="_blank" rel="noopener">Coffee machine</a>, Xyincs (@Vaerion)</li><li><a href="https://sketchfab.com/3d-models/document-file-binder-5e627e8cf44245e9a77b1ef9f72efc07" target="_blank" rel="noopener">Document File Binder</a>, PolyDavid (@PolyDavid)</li><li><a href="https://sketchfab.com/3d-models/fire-extinguisher-5676b179b3b744c0aaae53a3dcea2300" target="_blank" rel="noopener">Fire Extinguisher</a>, Loïc (@loichuet1)</li><li><a href="https://sketchfab.com/3d-models/game-ready-water-cooler-brochure-stand-a04da2d567774f4fb2908ed092bf5a59" target="_blank" rel="noopener">Game Ready Water Cooler &amp; Brochure Stand</a>, Renend Studio (@RenendStudio)</li><li><a href="https://sketchfab.com/3d-models/giant-cockroach-4b19ed8851f74c278eef835250a82896" target="_blank" rel="noopener">Giant cockroach</a>, Drillimpact (@Drillimpact)</li><li><a href="https://sketchfab.com/3d-models/kitchen-appliances-0b01a398fe1649aaacd6ebdf85bf5d6c" target="_blank" rel="noopener">Kitchen Appliances</a>, Nicolai Kilstrup (@nkilstrup)</li><li><a href="https://sketchfab.com/3d-models/mfp-office-printer-d55f6fca7c3d45c883bbff770672970d" target="_blank" rel="noopener">MFP Office Printer</a>, Red Fox / nokillnando (@nokillnando)</li><li><a href="https://sketchfab.com/3d-models/office-chair-af2f07d06f6349158c1d24d87f5ceb95" target="_blank" rel="noopener">Office chair</a>, AK STUDIO (@inven2000)</li><li><a href="https://sketchfab.com/3d-models/office-computer-9403093258264563a89d708b906f1b47" target="_blank" rel="noopener">Office Computer</a>, sebodeweb (@sebodeweb)</li><li><a href="https://sketchfab.com/3d-models/office-file-cabinet-bfd752b4f5a5491c9e8b20daccaeac3f" target="_blank" rel="noopener">Office file cabinet</a>, Jampre (@jampre)</li><li><a href="https://sketchfab.com/3d-models/office-phone-4176a01b6d0b4d13ad165c0df278a6b5" target="_blank" rel="noopener">Office Phone</a>, maxdragonn (@maxdragon)</li><li><a href="https://sketchfab.com/3d-models/office-sofa-waiting-room-4mb-7a417ede7dd244dea4b327435f9ee935" target="_blank" rel="noopener">Office sofa waiting room - 4MB</a>, Mehdi Shahsavan (@ahmagh2e)</li><li><a href="https://sketchfab.com/3d-models/potted-plant-3681d714c3774fa0b0c4ed354b0ec642" target="_blank" rel="noopener">potted plant</a>, mikeW (@mikewee)</li><li><a href="https://sketchfab.com/3d-models/red-japanese-vending-machine-a8a6874f62da478f8572554959d3c62e" target="_blank" rel="noopener">Red Japanese Vending Machine</a>, Watanuki_San (@tokyo45otaku)</li></ul>인물 Microsoft Rocketbox (MIT), 동작 Mixamo, 재질 Poly Haven (CC0), 글꼴 Pretendard (OFL)</div></details>
+<button id="full" type="button" aria-label="전체 화면"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg><span> 전체 화면</span></button>
+<script>
+// 유니티는 터치한 순간 게임 루프를 한 번 더 돌리는데, 크롬의 JSPI와 부딪혀 오류가 난다. JSPI를 끄면 사파리와 같은 호환 방식으로 돈다.
+try { delete WebAssembly.promising; delete WebAssembly.Suspending; } catch (e) {}
+</script>
+<script src="Build/Web.loader.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), canvas = $('game'), msg = $('msg'), fill = $('fill');
+  const fail = t => { msg.textContent = t; $('bar').style.display = 'none'; };
+  // 큰 파일은 gzip으로 줄여 두고 브라우저가 직접 푼다. 서버 설정이 없어도 어디서나 열린다.
+  const packed = /*PACKED*/{"Web.data":{"bytes":34705741,"parts":["Web.data.0.bin","Web.data.1.bin"]},"Web.wasm":{"bytes":12586338,"parts":["Web.wasm.0.bin"]},"WebPhone.data":{"bytes":27178286,"parts":["WebPhone.data.0.bin","WebPhone.data.1.bin"]}}/*END*/, phone = matchMedia('(pointer:coarse)').matches, gl = document.createElement('canvas').getContext('webgl2'), small = phone && !!packed['WebPhone.data'] && !!(gl && gl.getExtension('WEBGL_compressed_texture_astc')), dataFile = small ? 'WebPhone.data' : 'Web.data', total = packed[dataFile] ? packed[dataFile].bytes + packed['Web.wasm'].bytes : 1, real = window.fetch.bind(window); let got = 0;
+  window.fetch = async (url, opt) => {
+    const name = String(url && url.url || url).split('?')[0].split('/').pop(), p = packed[name]; if (!p) return real(url, opt);
+    const parts = p.parts.slice();
+    const src = new ReadableStream({ async start(c) {
+      try {
+        for (const part of parts) { const r = await real('Build/' + part); if (!r.ok) throw new Error(part + ' ' + r.status); const rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; got += value.length; show(got / total * .9); c.enqueue(value); } }
+        c.close();
+      } catch (e) { fail('파일을 받지 못했습니다. 새로고침해 주세요.'); c.error(e); }
+    } });
+    return new Response(src.pipeThrough(new DecompressionStream('gzip')), { headers: { 'Content-Type': name.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream' } });
+  };
+  let shown = 0; const show = v => { shown = Math.max(shown, v); fill.style.width = (shown * 100).toFixed(1) + '%'; msg.textContent = shown < .9 ? `출근 준비 중 ${(got / 1048576).toFixed(0)} / ${(total / 1048576).toFixed(0)} MB` : '사무실 여는 중'; };
+  if (phone) $('keys').innerHTML = '<span>왼쪽 화면을 밀어 이동</span><span>오른쪽 화면을 밀어 시점</span><span>업무 버튼은 길게 누르기</span>';
+  if (!gl || !window.DecompressionStream) fail('이 브라우저에서는 실행할 수 없습니다. 최신 크롬, 엣지, 사파리에서 열어 주세요.');
+  else createUnityInstance(canvas, {
+      dataUrl: 'Build/' + dataFile, frameworkUrl: 'Build/Web.framework.js', codeUrl: 'Build/Web.wasm',
+      streamingAssetsUrl: 'StreamingAssets', companyName: 'CompanyCrasher', productName: 'CompanyCrasher', productVersion: '0.1.0',
+      matchWebGLToCanvasSize: true, devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
+    }, p => show(Math.max(shown, .9 + p * .1))).then(u => {
+      window.game = u; $('load').classList.add('done'); $('credit').style.display = 'none';  canvas.focus();
+      if (document.fullscreenEnabled) { $('full').style.display = 'block'; $('full').onclick = () => { document.documentElement.requestFullscreen().then(() => phone && screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape')).catch(() => {}); canvas.focus(); }; }
+      for (const ev of ['pointerlockchange', 'fullscreenchange']) document.addEventListener(ev, () => { $('full').style.display = document.pointerLockElement || document.fullscreenElement || !document.fullscreenEnabled ? 'none' : 'block'; });
+    }).catch(e => { console.error(e); fail('실행하지 못했습니다. 새로고침하거나 다른 브라우저로 열어 주세요.'); });
+  const touched = () => document.body.classList.add('touch'); if (phone) touched(); addEventListener('touchstart', touched, { once: true, passive: true });
+  // 마우스 잠금이 한 번 거절되면 다음 클릭에서 직접 다시 부탁한다.
+  let again = false; document.addEventListener('pointerlockerror', () => { again = true; });
+  canvas.addEventListener('mousedown', () => { if (!again || phone || document.pointerLockElement) return; again = false; const r = canvas.requestPointerLock(); if (r && r.catch) r.catch(() => {}); });
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+  addEventListener('keydown', e => { if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault(); });
+}
+</script>
+</body>
+</html>
