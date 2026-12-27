@@ -110,6 +110,18 @@ Old Caffee Vending Machine - gorzi (@gorzi90)
   https://sketchfab.com/3d-models/old-caffee-vending-machine-eb605bea59574e43a6abc4109798d36d
 Plastic Water Jug - Aparicio Silva 3D (@apariciosilva3D)
   https://sketchfab.com/3d-models/plastic-water-jug-a6933b112dc84ce983221d7072952b5d
+microphone - ssmilerok (@utolin.artem)
+  https://sketchfab.com/3d-models/microphone-545b82406abf465cb0fd91a4be42ac05
+PA Speakers Low-Poly - TheGiwi (@TheGiwi)
+  https://sketchfab.com/3d-models/pa-speakers-low-poly-071eb97ed2bf429c821a8ebfcf3554d4
+Electric Guitar Amplifier - Agustín Hönnun (@Agustin_Honnun)
+  https://sketchfab.com/3d-models/electric-guitar-amplifier-4c520860a87e43b095050b120eef7443
+Camera With Tripod - FatWasHere (@fathin880)
+  https://sketchfab.com/3d-models/camera-with-tripod-cc324baf6dc548de965c3a47b87f1e27
+Trash Can - Yury Misiyuk (@Tim0)
+  https://sketchfab.com/3d-models/trash-can-0ad3407cd8104ba58f71885c0e58ca9a
+Trash bags - Bohdan Lvov (@ostapblendercg)
+  https://sketchfab.com/3d-models/trash-bags-cd134204748b4e28a9e3494638cc595f
 
 인물: Microsoft Rocketbox (MIT)
 동작: Mixamo
